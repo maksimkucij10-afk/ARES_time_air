@@ -262,10 +262,10 @@
       <div>
         <div class="brand">ARES • Моніторинг і розрахунок</div>
         <h1>Калькулятор підльоту • ТЕРНОПІЛЬ</h1>
-        <div class="sub">Оберіть ціль і рубеж дотиком</div>
+        <div class="sub">Оберіть ціль і поточне місце дотиком</div>
       </div>
       <div class="clock-box">
-        <div class="clock-label">Час в Україні (Київ)</div>
+        <div class="clock-label">Час у Тернополі</div>
         <div class="clock-val" id="ukraineClock">--:--:--</div>
       </div>
     </div>
@@ -274,23 +274,23 @@
       <div class="step-tag">Крок 01</div>
       <h2>Ціль, яка летить</h2>
       <div class="touch-grid" id="targetGrid">
-        <button type="button" class="touch-btn active" data-target="Реактивний БпЛА (Герань-5, 600+)" data-speed="600">
+        <button type="button" class="touch-btn active" data-target="Реактивний БпЛА (Герань-5, 600+)" data-summary-target="Реактивний БпЛА" data-speed="600">
           <span>Реактивний БпЛА (Герань-5)</span>
           <span class="meta">600+ км/год</span>
         </button>
-        <button type="button" class="touch-btn" data-target="БпЛА типу Shahed" data-speed="180">
+        <button type="button" class="touch-btn" data-target="БпЛА типу Shahed" data-summary-target="БпЛА типу Shahed" data-speed="180">
           <span>БпЛА типу Shahed</span>
           <span class="meta">180 км/год</span>
         </button>
-        <button type="button" class="touch-btn" data-target="Крилата ракета" data-speed="850">
+        <button type="button" class="touch-btn" data-target="Крилата ракета" data-summary-target="Крилата ракета" data-speed="850">
           <span>Крилата ракета</span>
           <span class="meta">850 км/год</span>
         </button>
-        <button type="button" class="touch-btn" data-target="Балістична ціль" data-speed="3000">
+        <button type="button" class="touch-btn" data-target="Балістична ціль" data-summary-target="Балістична ціль" data-speed="3000">
           <span>Балістична ціль</span>
           <span class="meta">3000 км/год</span>
         </button>
-        <button type="button" class="touch-btn" data-target="Високошвидкісна ціль" data-speed="9000">
+        <button type="button" class="touch-btn" data-target="Високошвидкісна ціль" data-summary-target="Високошвидкісна ціль" data-speed="9000">
           <span>Високошвидкісна</span>
           <span class="meta">9000 км/год</span>
         </button>
@@ -310,7 +310,7 @@
 
     <div class="card">
       <div class="step-tag">Крок 02</div>
-      <h2>Де ціль зараз (натисніть місто або рубеж)</h2>
+      <h2>Де ціль зараз (натисніть місто або поточне місце)</h2>
       <div class="touch-grid" id="locationGrid">
         <button type="button" class="touch-btn" data-loc="Збараж" data-dist="22"><span>Збараж</span><span class="meta">22 км</span></button>
         <button type="button" class="touch-btn" data-loc="Теребовля" data-dist="30"><span>Теребовля</span><span class="meta">30 км</span></button>
@@ -338,13 +338,13 @@
       <h2>Скільки часу є до підльоту</h2>
 
       <div class="result-main">
-        <div class="sub" id="summaryLine">Ціль: Реактивний БпЛА (Герань-5, 600+) • Рубеж: Житомир</div>
+        <div class="sub" id="summaryLine">Ціль: Реактивний БпЛА (Герань-5, 600+) • Поточне місце: Житомир</div>
         <div class="eta-big" id="flightDuration">25 хв 0 с</div>
         <div class="sub" id="reactionHint">Оцінка часу реакції розрахована за поточною дистанцією та швидкістю.</div>
 
         <div class="stats">
           <div class="stat">
-            <div class="stat-k">Прибуття (Київ)</div>
+            <div class="stat-k">Прибуття (Тернопіль)</div>
             <div class="stat-v" id="arrivalTime">--:--:--</div>
           </div>
           <div class="stat">
@@ -376,6 +376,7 @@
     const ukraineClock = document.getElementById("ukraineClock");
 
     let selectedTarget = "Реактивний БпЛА (Герань-5, 600+)";
+    let summaryTarget = "Реактивний БпЛА";
     let selectedLocation = "Житомир";
     let telegramSummary = "";
 
@@ -418,7 +419,7 @@
       const dist = parseFloat(distanceInput.value);
       const speed = parseFloat(speedInput.value);
 
-      document.getElementById("summaryLine").textContent = `Ціль: ${selectedTarget} • Рубеж: ${selectedLocation}`;
+      document.getElementById("summaryLine").textContent = `Ціль: ${selectedTarget} • Поточне місце: ${selectedLocation}`;
 
       if (!dist || dist <= 0 || !speed || speed <= 0) {
         document.getElementById("flightDuration").textContent = "-- хв -- с";
@@ -448,11 +449,11 @@
       }
 
       telegramSummary =
-`ARES • Розрахунок підльоту (Тернопіль)
-Ціль: ${selectedTarget} (${speed} км/год)
-Рубеж: ${selectedLocation} (${dist} км)
-Орієнтовний час підльоту: ${dur}
-Орієнтовне прибуття (Київ): ~${arrival}`;
+`ARES | ТЕРНОПІЛЬ
+Ціль: ${summaryTarget}
+Поточне місце: ${selectedLocation} (~${dist} км)
+Підліт: ${dur}
+Прибуття (Тернопіль): ~${arrival}`;
     }
 
     document.querySelectorAll("[data-target]").forEach(btn => {
@@ -460,6 +461,7 @@
         document.querySelectorAll("[data-target]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         selectedTarget = btn.dataset.target;
+        summaryTarget = btn.dataset.summaryTarget || btn.dataset.target;
         speedInput.value = btn.dataset.speed;
         calculate();
       });
@@ -477,6 +479,7 @@
 
     speedInput.addEventListener("input", () => {
       selectedTarget = "Ручна швидкість";
+      summaryTarget = "Ціль";
       calculate();
     });
 
