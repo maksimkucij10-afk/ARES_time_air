@@ -3,604 +3,504 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARES • Калькулятор підльоту до Тернополя</title>
+  <title>ARES • Калькулятор підльоту — Тернопіль</title>
   <style>
     :root {
-      --bg: #090d14;
-      --panel: #101722;
-      --panel-2: #151f2e;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #eef3fa;
-      --muted: #8b9bb4;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --crit: #ef4444;
-      --crit-soft: rgba(239, 68, 68, 0.16);
-      --high: #f59e0b;
-      --high-soft: rgba(245, 158, 11, 0.16);
-      --mod: #22c55e;
-      --mod-soft: rgba(34, 197, 94, 0.16);
-      --radius: 16px;
+      --bg: #0b0f14;
+      --card: #121821;
+      --card-2: #18202c;
+      --border: #253142;
+      --text: #eef3f8;
+      --muted: #93a2b6;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --ok: #22c55e;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #132033 0%, var(--bg) 55%);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 20px 14px 48px;
       line-height: 1.45;
+      padding: 14px;
     }
 
-    .container {
+    .wrap {
       max-width: 780px;
       margin: 0 auto;
     }
 
-    header {
+    .top {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 12px;
-      padding: 16px 20px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 16px;
+      align-items: center;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      font-size: 13px;
-      color: #fff;
-    }
-
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .brand-sub {
-      font-size: 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: 21px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .clock-box {
-      text-align: right;
-      background: var(--panel-2);
-      padding: 8px 14px;
-      border-radius: 12px;
+      background: var(--card-2);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: right;
     }
 
     .clock-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
+      font-size: 11px;
       color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
     }
 
     .clock-val {
-      font-size: 16px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent);
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .targets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .target-btn {
-      text-align: left;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, transform 0.1s;
-    }
-
-    .target-btn:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    .target-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .target-name {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .target-speed {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .custom-speed-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .preset-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .preset-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .dist-controls {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .num-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-    }
-
-    input[type="number"] {
-      width: 72px;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      outline: none;
-    }
-
-    .result-box {
-      border-radius: var(--radius);
-      padding: 18px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-    }
-
-    .result-box.crit {
-      background: var(--crit-soft);
-      border-color: rgba(239, 68, 68, 0.45);
-    }
-
-    .result-box.high {
-      background: var(--high-soft);
-      border-color: rgba(245, 158, 11, 0.45);
-    }
-
-    .result-box.mod {
-      background: var(--mod-soft);
-      border-color: rgba(34, 197, 94, 0.45);
-    }
-
-    .result-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .eta-main {
-      font-size: 32px;
+      font-size: 20px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
-    .status-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.35);
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
       margin-bottom: 12px;
     }
 
-    .meta-item {
-      background: rgba(9, 13, 20, 0.55);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .step-tag {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .meta-label {
+    h2 {
+      margin: 3px 0 12px;
+      font-size: 17px;
+    }
+
+    .touch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .touch-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .touch-btn:active {
+      transform: scale(0.98);
+    }
+
+    .touch-btn .meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .touch-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .touch-btn.active .meta {
+      color: #fecdd3;
+    }
+
+    .manual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sec {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .result-main {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .eta-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      margin: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat-k {
       font-size: 11px;
       color: var(--muted);
     }
 
-    .meta-val {
-      font-size: 15px;
+    .stat-v {
+      font-size: 16px;
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .compare-note {
-      font-size: 13px;
-      color: var(--text);
-      background: rgba(9, 13, 20, 0.45);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    button.copy-btn {
-      background: var(--accent);
-      color: #06101b;
-      border: none;
-      border-radius: 11px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button.copy-btn:hover {
-      opacity: 0.92;
-    }
-
-    .disclaimer {
+    .note {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+
+    .copied {
+      color: var(--ok);
+      font-size: 13px;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .manual-row, .stats {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="badge">ARES</div>
-        <div>
-          <div class="brand-title">ARES • Калькулятор підльоту</div>
-          <div class="brand-sub">Орієнтовний час підльоту до Тернополя</div>
-        </div>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand">ARES • Моніторинг і розрахунок</div>
+        <h1>Калькулятор підльоту • ТЕРНОПІЛЬ</h1>
+        <div class="sub">Оберіть ціль і рубеж дотиком</div>
       </div>
       <div class="clock-box">
-        <div class="clock-label">Київський час</div>
-        <div class="clock-val" id="kyivClock">--:--:--</div>
+        <div class="clock-label">Час в Україні (Київ)</div>
+        <div class="clock-val" id="ukraineClock">--:--:--</div>
       </div>
-    </header>
+    </div>
 
-    <section class="card">
-      <div class="section-title">1. Тип цілі та швидкість</div>
-      <div class="targets-grid" id="targetsGrid"></div>
-      <div class="custom-speed-row">
-        <span class="brand-sub">Швидкість розрахунку (км/год):</span>
-        <div class="num-wrap">
-          <input type="number" id="speedInput" min="50" max="14000" step="5" value="520" />
-          <span class="brand-sub">км/год</span>
+    <div class="card">
+      <div class="step-tag">Крок 01</div>
+      <h2>Ціль, яка летить</h2>
+      <div class="touch-grid" id="targetGrid">
+        <button type="button" class="touch-btn active" data-target="Реактивний БпЛА (Герань-5, 600+)" data-speed="600">
+          <span>Реактивний БпЛА (Герань-5)</span>
+          <span class="meta">600+ км/год</span>
+        </button>
+        <button type="button" class="touch-btn" data-target="БпЛА типу Shahed" data-speed="180">
+          <span>БпЛА типу Shahed</span>
+          <span class="meta">180 км/год</span>
+        </button>
+        <button type="button" class="touch-btn" data-target="Крилата ракета" data-speed="850">
+          <span>Крилата ракета</span>
+          <span class="meta">850 км/год</span>
+        </button>
+        <button type="button" class="touch-btn" data-target="Балістична ціль" data-speed="3000">
+          <span>Балістична ціль</span>
+          <span class="meta">3000 км/год</span>
+        </button>
+        <button type="button" class="touch-btn" data-target="Високошвидкісна ціль" data-speed="9000">
+          <span>Високошвидкісна</span>
+          <span class="meta">9000 км/год</span>
+        </button>
+      </div>
+
+      <div class="manual-row">
+        <div>
+          <label for="speedInput">Швидкість цілі (км/год)</label>
+          <input type="number" id="speedInput" min="1" max="20000" step="10" value="600" />
+        </div>
+        <div>
+          <label for="distanceInput">Відстань до Тернополя (км)</label>
+          <input type="number" id="distanceInput" min="1" max="5000" step="1" value="250" />
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="card">
-      <div class="section-title">2. Рубіж або дистанція до Тернополя</div>
-      <div class="presets" id="presetsRow"></div>
-      <div class="dist-controls">
-        <input type="range" id="distRange" min="15" max="1600" step="5" value="250" />
-        <div class="num-wrap">
-          <input type="number" id="distInput" min="1" max="5000" step="1" value="250" />
-          <span class="brand-sub">км</span>
-        </div>
+    <div class="card">
+      <div class="step-tag">Крок 02</div>
+      <h2>Де ціль зараз (натисніть місто або рубеж)</h2>
+      <div class="touch-grid" id="locationGrid">
+        <button type="button" class="touch-btn" data-loc="Збараж" data-dist="22"><span>Збараж</span><span class="meta">22 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Теребовля" data-dist="30"><span>Теребовля</span><span class="meta">30 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Гримайлів" data-dist="46"><span>Гримайлів</span><span class="meta">46 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Ланівці" data-dist="50"><span>Ланівці</span><span class="meta">50 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Волочиськ" data-dist="52"><span>Волочиськ</span><span class="meta">52 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Копичинці" data-dist="58"><span>Копичинці</span><span class="meta">58 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Гусятин" data-dist="68"><span>Гусятин</span><span class="meta">68 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Чортків" data-dist="72"><span>Чортків</span><span class="meta">72 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Хмельницький" data-dist="110"><span>Хмельницький</span><span class="meta">110 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Львів" data-dist="120"><span>Львів</span><span class="meta">120 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Рівне" data-dist="150"><span>Рівне</span><span class="meta">150 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Чернівці" data-dist="165"><span>Чернівці</span><span class="meta">165 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Луцьк" data-dist="180"><span>Луцьк</span><span class="meta">180 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Вінниця" data-dist="185"><span>Вінниця</span><span class="meta">185 км</span></button>
+        <button type="button" class="touch-btn active" data-loc="Житомир" data-dist="250"><span>Житомир</span><span class="meta">250 км</span></button>
+        <button type="button" class="touch-btn" data-loc="Київ" data-dist="390"><span>Київ</span><span class="meta">390 км</span></button>
       </div>
-    </section>
 
-    <section class="card">
-      <div class="section-title">3. Орієнтовний розрахунок</div>
-      <div class="result-box" id="resultBox">
-        <div class="result-top">
-          <div class="eta-main" id="etaDuration">-- хв -- с</div>
-          <div class="status-pill" id="urgencyBadge">Рівень реакції</div>
-        </div>
+      <button class="btn" id="calcBtn" type="button">РОЗРАХУНОК</button>
+    </div>
 
-        <div class="meta-grid">
-          <div class="meta-item">
-            <div class="meta-label">Орієнтовне прибуття (EET)</div>
-            <div class="meta-val" id="etaArrival">--:--:--</div>
+    <div class="card">
+      <div class="step-tag">Результат розрахунку</div>
+      <h2>Скільки часу є до підльоту</h2>
+
+      <div class="result-main">
+        <div class="sub" id="summaryLine">Ціль: Реактивний БпЛА (Герань-5, 600+) • Рубеж: Житомир</div>
+        <div class="eta-big" id="flightDuration">25 хв 0 с</div>
+        <div class="sub" id="reactionHint">Оцінка часу реакції розрахована за поточною дистанцією та швидкістю.</div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-k">Прибуття (Київ)</div>
+            <div class="stat-v" id="arrivalTime">--:--:--</div>
           </div>
-          <div class="meta-item">
-            <div class="meta-label">Дистанція</div>
-            <div class="meta-val" id="metaDist">250 км</div>
+          <div class="stat">
+            <div class="stat-k">Дистанція</div>
+            <div class="stat-v" id="resDistance">250 км</div>
           </div>
-          <div class="meta-item">
-            <div class="meta-label">Швидкість цілі</div>
-            <div class="meta-val" id="metaSpeed">520 км/год</div>
+          <div class="stat">
+            <div class="stat-k">Швидкість</div>
+            <div class="stat-v" id="resSpeed">600 км/год</div>
           </div>
-        </div>
-
-        <div class="compare-note" id="compareNote"></div>
-
-        <div class="actions">
-          <button class="copy-btn" id="copyPostBtn" type="button">Копіювати зведення для Telegram</button>
-        </div>
-
-        <div class="disclaimer">
-          Розрахунок орієнтовний по прямій без урахування маневрів, висоти, вітру та роботи ППО.
         </div>
       </div>
-    </section>
+
+      <button class="btn btn-sec" id="copyBtn" type="button">Копіювати зведення для Telegram</button>
+      <div class="copied" id="copyStatus"></div>
+
+      <div class="note">
+        * Орієнтовний розрахунок по прямій без урахування маневрування, рельєфу, вітру, висоти та роботи ППО.
+      </div>
+    </div>
   </div>
 
   <script>
-    const TARGETS = [
-      { id: "jet-shahed", name: "Реактивний Shahed-238", speed: 520, short: "реактивний Shahed-238" },
-      { id: "shahed-136", name: "Shahed-136 / Герань", speed: 185, short: "БпЛА Shahed-136" },
-      { id: "cruise", name: "Крилаті (Х-101 / Калібр)", speed: 850, short: "крилата ракета" },
-      { id: "supersonic", name: "Надзвукові (Х-22 / Онікс)", speed: 3000, short: "надзвукова ціль" },
-      { id: "ballistic", name: "Балістика (Іскандер-М / KN-23)", speed: 6000, short: "балістична ціль" },
-      { id: "kinzhal", name: "Х-47М2 Кинджал", speed: 8500, short: "аеробалістична ціль" }
-    ];
-
-    const PRESETS = [
-      { label: "Хмельницький (~105 км)", km: 105 },
-      { label: "Рівне (~160 км)", km: 160 },
-      { label: "Чернівці (~165 км)", km: 165 },
-      { label: "Житомир (~250 км)", km: 250 },
-      { label: "Вінниця (~210 км)", km: 210 },
-      { label: "Київ (~380 км)", km: 380 },
-      { label: "Дніпро / Запоріжжя (~720 км)", km: 720 },
-      { label: "Крим / Чорне море (~820 км)", km: 820 }
-    ];
-
-    let selectedTarget = TARGETS[0];
-    let distanceKm = 250;
-    let speedKmh = selectedTarget.speed;
-
-    const targetsGrid = document.getElementById("targetsGrid");
     const speedInput = document.getElementById("speedInput");
-    const presetsRow = document.getElementById("presetsRow");
-    const distRange = document.getElementById("distRange");
-    const distInput = document.getElementById("distInput");
-    const resultBox = document.getElementById("resultBox");
-    const etaDuration = document.getElementById("etaDuration");
-    const urgencyBadge = document.getElementById("urgencyBadge");
-    const etaArrival = document.getElementById("etaArrival");
-    const metaDist = document.getElementById("metaDist");
-    const metaSpeed = document.getElementById("metaSpeed");
-    const compareNote = document.getElementById("compareNote");
-    const copyPostBtn = document.getElementById("copyPostBtn");
-    const kyivClock = document.getElementById("kyivClock");
+    const distanceInput = document.getElementById("distanceInput");
+    const calcBtn = document.getElementById("calcBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyStatus = document.getElementById("copyStatus");
+    const ukraineClock = document.getElementById("ukraineClock");
 
-    function formatDuration(totalSeconds) {
-      const sec = Math.max(0, Math.round(totalSeconds));
-      const mins = Math.floor(sec / 60);
-      const remSec = sec % 60;
-      if (mins >= 60) {
-        const hrs = Math.floor(mins / 60);
-        const remMins = mins % 60;
-        return `${hrs} год ${remMins} хв ${remSec} с`;
-      }
-      return `${mins} хв ${String(remSec).padStart(2, "0")} с`;
-    }
+    let selectedTarget = "Реактивний БпЛА (Герань-5, 600+)";
+    let selectedLocation = "Житомир";
+    let telegramSummary = "";
 
-    function formatTimeKyiv(dateObj) {
-      return new Intl.DateTimeFormat("uk-UA", {
+    function getUkraineTime() {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Europe/Kyiv",
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit"
-      }).format(dateObj);
-    }
-
-    function renderTargets() {
-      targetsGrid.innerHTML = "";
-      TARGETS.forEach((t) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "target-btn" + (t.id === selectedTarget.id ? " active" : "");
-        btn.innerHTML = `
-          <div class="target-name">${t.name}</div>
-          <div class="target-speed">~${t.speed} км/год</div>
-        `;
-        btn.addEventListener("click", () => {
-          selectedTarget = t;
-          speedKmh = t.speed;
-          speedInput.value = t.speed;
-          renderTargets();
-          updateCalculation();
-        });
-        targetsGrid.appendChild(btn);
+        second: "2-digit",
+        hour12: false
       });
+      const str = formatter.format(now);
+      const [h, m, s] = str.split(":").map(Number);
+      return { h, m, s, str };
     }
 
-    function renderPresets() {
-      presetsRow.innerHTML = "";
-      PRESETS.forEach((p) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "preset-btn" + (Number(distanceKm) === p.km ? " active" : "");
-        btn.textContent = p.label;
-        btn.addEventListener("click", () => {
-          setDistance(p.km);
-        });
-        presetsRow.appendChild(btn);
-      });
+    function addSeconds(h, m, s, addSec) {
+      const total = h * 3600 + m * 60 + s + Math.round(addSec);
+      const day = ((total % 86400) + 86400) % 86400;
+      const rh = Math.floor(day / 3600);
+      const rm = Math.floor((day % 3600) / 60);
+      const rs = day % 60;
+      return `${String(rh).padStart(2, "0")}:${String(rm).padStart(2, "0")}:${String(rs).padStart(2, "0")}`;
     }
 
-    function setDistance(val) {
-      const num = Math.max(1, Math.min(5000, Number(val) || 1));
-      distanceKm = num;
-      distInput.value = num;
-      distRange.value = Math.min(1600, Math.max(15, num));
-      renderPresets();
-      updateCalculation();
+    function formatDuration(secTotal) {
+      const sec = Math.max(0, Math.round(secTotal));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return h > 0 ? `${h} год ${m} хв ${s} с` : `${m} хв ${s} с`;
     }
 
-    function updateCalculation() {
-      const safeSpeed = Math.max(10, Number(speedKmh) || 185);
-      const flightSeconds = (distanceKm / safeSpeed) * 3600;
-      const arrivalDate = new Date(Date.now() + flightSeconds * 1000);
+    function updateClock() {
+      ukraineClock.textContent = getUkraineTime().str;
+    }
 
-      etaDuration.textContent = formatDuration(flightSeconds);
-      etaArrival.textContent = formatTimeKyiv(arrivalDate);
-      metaDist.textContent = `${distanceKm} км`;
-      metaSpeed.textContent = `${safeSpeed} км/год`;
+    function calculate() {
+      const dist = parseFloat(distanceInput.value);
+      const speed = parseFloat(speedInput.value);
 
-      resultBox.classList.remove("crit", "high", "mod");
-      if (flightSeconds < 300) {
-        resultBox.classList.add("crit");
-        urgencyBadge.textContent = "КРИТИЧНО (< 5 хв)";
-      } else if (flightSeconds < 900) {
-        resultBox.classList.add("high");
-        urgencyBadge.textContent = "ВИСОКИЙ ПРІОРИТЕТ (5–15 хв)";
-      } else {
-        resultBox.classList.add("mod");
-        urgencyBadge.textContent = "ПОМІРНИЙ (> 15 хв)";
+      document.getElementById("summaryLine").textContent = `Ціль: ${selectedTarget} • Рубеж: ${selectedLocation}`;
+
+      if (!dist || dist <= 0 || !speed || speed <= 0) {
+        document.getElementById("flightDuration").textContent = "-- хв -- с";
+        document.getElementById("arrivalTime").textContent = "--:--:--";
+        document.getElementById("resDistance").textContent = `${dist || 0} км`;
+        document.getElementById("resSpeed").textContent = `${speed || 0} км/год`;
+        return;
       }
 
-      const classicShahedSec = (distanceKm / 185) * 3600;
-      const diffMin = Math.round((classicShahedSec - flightSeconds) / 60);
+      const seconds = (dist / speed) * 3600;
+      const uaNow = getUkraineTime();
+      const arrival = addSeconds(uaNow.h, uaNow.m, uaNow.s, seconds);
+      const dur = formatDuration(seconds);
 
-      if (selectedTarget.id === "jet-shahed" && diffMin > 0) {
-        compareNote.textContent = `Реактивний Shahed-238 долає ${distanceKm} км приблизно на ${diffMin} хв швидше за звичайний Shahed-136 (~185 км/год).`;
+      document.getElementById("flightDuration").textContent = dur;
+      document.getElementById("arrivalTime").textContent = arrival;
+      document.getElementById("resDistance").textContent = `${dist} км`;
+      document.getElementById("resSpeed").textContent = `${speed} км/год`;
+
+      const hint = document.getElementById("reactionHint");
+      if (seconds < 180) {
+        hint.textContent = "Критично малий час підльоту — негайно в укриття.";
+      } else if (seconds < 600) {
+        hint.textContent = "Обмежений час реагування — прямуйте до безпечного місця.";
       } else {
-        compareNote.textContent = `Для довідки: звичайний Shahed-136 (~185 км/год) подолав би цю відстань за ${formatDuration(classicShahedSec)}.`;
+        hint.textContent = "Оцінка часу реакції розрахована за поточною дистанцією та швидкістю.";
       }
+
+      telegramSummary =
+`ARES • Розрахунок підльоту (Тернопіль)
+Ціль: ${selectedTarget} (${speed} км/год)
+Рубеж: ${selectedLocation} (${dist} км)
+Орієнтовний час підльоту: ${dur}
+Орієнтовне прибуття (Київ): ~${arrival}`;
     }
 
-    function buildTelegramText() {
-      const safeSpeed = Math.max(10, Number(speedKmh) || 185);
-      const flightSeconds = (distanceKm / safeSpeed) * 3600;
-      const arrivalDate = new Date(Date.now() + flightSeconds * 1000);
-      return [
-        `ARES • Орієнтовний час підльоту до Тернополя`,
-        `Ціль: ${selectedTarget.name} (~${safeSpeed} км/год)`,
-        `Дистанція: ~${distanceKm} км`,
-        `Орієнтовний час у дорозі: ${formatDuration(flightSeconds)}`,
-        `Розрахунковий підхід (EET): ~${formatTimeKyiv(arrivalDate)}`,
-        `Дані орієнтовні, по прямій.`
-      ].join("
-");
-    }
+    document.querySelectorAll("[data-target]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-target]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTarget = btn.dataset.target;
+        speedInput.value = btn.dataset.speed;
+        calculate();
+      });
+    });
+
+    document.querySelectorAll("[data-loc]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-loc]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedLocation = btn.dataset.loc;
+        distanceInput.value = btn.dataset.dist;
+        calculate();
+      });
+    });
 
     speedInput.addEventListener("input", () => {
-      speedKmh = Number(speedInput.value) || 185;
-      updateCalculation();
+      selectedTarget = "Ручна швидкість";
+      calculate();
     });
 
-    distRange.addEventListener("input", () => {
-      setDistance(distRange.value);
+    distanceInput.addEventListener("input", () => {
+      selectedLocation = `${distanceInput.value || 0} км до Тернополя`;
+      calculate();
     });
 
-    distInput.addEventListener("input", () => {
-      setDistance(distInput.value);
-    });
+    calcBtn.addEventListener("click", calculate);
 
-    copyPostBtn.addEventListener("click", async () => {
-      const text = buildTelegramText();
+    copyBtn.addEventListener("click", async () => {
+      calculate();
+      if (!telegramSummary) return;
       try {
-        await navigator.clipboard.writeText(text);
-        const prev = copyPostBtn.textContent;
-        copyPostBtn.textContent = "Скопійовано";
-        setTimeout(() => {
-          copyPostBtn.textContent = prev;
-        }, 1600);
+        await navigator.clipboard.writeText(telegramSummary);
+        copyStatus.textContent = "Зведення скопійовано для Telegram.";
       } catch {
-        prompt("Скопіюй текст:", text);
+        copyStatus.textContent = telegramSummary;
       }
     });
 
-    setInterval(() => {
-      kyivClock.textContent = formatTimeKyiv(new Date());
-      updateCalculation();
-    }, 1000);
-
-    kyivClock.textContent = formatTimeKyiv(new Date());
-    renderTargets();
-    renderPresets();
-    updateCalculation();
+    updateClock();
+    calculate();
+    setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
